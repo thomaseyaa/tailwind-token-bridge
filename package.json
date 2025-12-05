@@ -1,0 +1,16 @@
+{
+  "name": "tailwind-token-bridge",
+  "version": "0.0.1",
+  "description": "Generate a Tailwind config from DTCG design tokens",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "echo \"no tests yet\" && exit 0"
+  },
+  "keywords": [
+    "tailwind",
+    "design-tokens",
+    "dtcg"
+  ],
+  "license": "MIT"
+}
