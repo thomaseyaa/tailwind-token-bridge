@@ -1,0 +1,31 @@
+import { readFileSync } from "node:fs";
+import { parseColors } from "./parse-colors.js";
+import { parseSpacing } from "./parse-spacing.js";
+
+export interface TailwindTheme {
+  colors?: Record<string, unknown>;
+  spacing?: Record<string, string>;
+}
+
+/**
+ * Read a DTCG token file from disk and produce a partial Tailwind `theme`
+ * object. One-way only: there is no inverse direction yet.
+ */
+export function buildThemeFromFile(filePath: string): TailwindTheme {
+  const raw = readFileSync(filePath, "utf-8");
+  const tokens = JSON.parse(raw) as Record<string, unknown>;
+  return buildTheme(tokens);
+}
+
+export function buildTheme(tokens: Record<string, unknown>): TailwindTheme {
+  const theme: TailwindTheme = {};
+
+  if (tokens.color !== undefined) {
+    theme.colors = parseColors(tokens.color);
+  }
+  if (tokens.spacing !== undefined) {
+    theme.spacing = parseSpacing(tokens.spacing);
+  }
+
+  return theme;
+}

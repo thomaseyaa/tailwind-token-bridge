@@ -12,7 +12,9 @@ export interface DTCGLeaf {
   $type?: string;
 }
 
-export type ColorTree = Record<string, string | ColorTree>;
+export interface ColorTree {
+  [key: string]: string | ColorTree;
+}
 
 interface UnknownNode {
   [key: string]: unknown;

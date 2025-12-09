@@ -5,6 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "test": "echo \"no tests yet\" && exit 0"
   },
   "keywords": [
@@ -12,5 +13,9 @@
     "design-tokens",
     "dtcg"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "typescript": "5.7.2"
+  }
 }
