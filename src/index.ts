@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { parseColors } from "./parse-colors.js";
 import { parseSpacing } from "./parse-spacing.js";
+import { parseBorderRadius } from "./parse-border-radius.js";
 
 export interface TailwindTheme {
   colors?: Record<string, unknown>;
   spacing?: Record<string, string>;
+  borderRadius?: Record<string, string>;
 }
 
 /**
@@ -25,6 +27,9 @@ export function buildTheme(tokens: Record<string, unknown>): TailwindTheme {
   }
   if (tokens.spacing !== undefined) {
     theme.spacing = parseSpacing(tokens.spacing);
+  }
+  if (tokens.borderRadius !== undefined) {
+    theme.borderRadius = parseBorderRadius(tokens.borderRadius);
   }
 
   return theme;
