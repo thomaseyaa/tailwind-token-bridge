@@ -2,11 +2,14 @@ import { readFileSync } from "node:fs";
 import { parseColors } from "./parse-colors.js";
 import { parseSpacing } from "./parse-spacing.js";
 import { parseBorderRadius } from "./parse-border-radius.js";
+import { parseTypography } from "./parse-typography.js";
 
 export interface TailwindTheme {
   colors?: Record<string, unknown>;
   spacing?: Record<string, string>;
   borderRadius?: Record<string, string>;
+  fontFamily?: Record<string, string[]>;
+  fontSize?: Record<string, string>;
 }
 
 /**
@@ -30,6 +33,11 @@ export function buildTheme(tokens: Record<string, unknown>): TailwindTheme {
   }
   if (tokens.borderRadius !== undefined) {
     theme.borderRadius = parseBorderRadius(tokens.borderRadius);
+  }
+  if (tokens.typography !== undefined) {
+    const { fontFamily, fontSize } = parseTypography(tokens.typography);
+    if (Object.keys(fontFamily).length > 0) theme.fontFamily = fontFamily;
+    if (Object.keys(fontSize).length > 0) theme.fontSize = fontSize;
   }
 
   return theme;
