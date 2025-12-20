@@ -4,7 +4,11 @@
   "description": "Generate a Tailwind config from DTCG design tokens",
   "type": "module",
   "private": true,
+  "bin": {
+    "tailwind-token-bridge": "dist/cli.js"
+  },
   "scripts": {
+    "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "echo \"no tests yet\" && exit 0"
   },
@@ -17,5 +21,8 @@
   "devDependencies": {
     "@types/node": "22.19.1",
     "typescript": "5.7.2"
+  },
+  "dependencies": {
+    "commander": "12.1.0"
   }
 }
