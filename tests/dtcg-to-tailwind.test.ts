@@ -1,0 +1,58 @@
+import { describe, it, expect } from "vitest";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { buildThemeFromFile } from "../src/index.js";
+
+function withTempTokenFile(tokens: unknown, fn: (path: string) => void) {
+  const dir = mkdtempSync(join(tmpdir(), "ttb-"));
+  const path = join(dir, "tokens.json");
+  writeFileSync(path, JSON.stringify(tokens));
+  try {
+    fn(path);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+describe("buildThemeFromFile", () => {
+  it("projects DTCG colors onto Tailwind colors", () => {
+    withTempTokenFile(
+      {
+        color: {
+          primary: { $value: "#3B82F6", $type: "color" },
+          accent: { $value: "#F59E0B", $type: "color" },
+        },
+      },
+      (path) => {
+        const theme = buildThemeFromFile(path);
+        expect(theme.colors).toEqual({
+          primary: "#3B82F6",
+          accent: "#F59E0B",
+        });
+      },
+    );
+  });
+
+  it("projects DTCG spacing onto Tailwind spacing", () => {
+    withTempTokenFile(
+      {
+        spacing: {
+          sm: { $value: "8px", $type: "dimension" },
+          md: { $value: "16px", $type: "dimension" },
+        },
+      },
+      (path) => {
+        const theme = buildThemeFromFile(path);
+        expect(theme.spacing).toEqual({ sm: "8px", md: "16px" });
+      },
+    );
+  });
+
+  it("returns an empty theme for an empty token file", () => {
+    withTempTokenFile({}, (path) => {
+      const theme = buildThemeFromFile(path);
+      expect(theme).toEqual({});
+    });
+  });
+});
