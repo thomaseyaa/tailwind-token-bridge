@@ -49,6 +49,30 @@ describe("buildThemeFromFile", () => {
     );
   });
 
+  it("preserves nested color groups (shades)", () => {
+    withTempTokenFile(
+      {
+        color: {
+          neutral: {
+            "50": { $value: "#FAFAFA", $type: "color" },
+            "500": { $value: "#737373", $type: "color" },
+            "900": { $value: "#171717", $type: "color" },
+          },
+        },
+      },
+      (path) => {
+        const theme = buildThemeFromFile(path);
+        expect(theme.colors).toEqual({
+          neutral: {
+            "50": "#FAFAFA",
+            "500": "#737373",
+            "900": "#171717",
+          },
+        });
+      },
+    );
+  });
+
   it("returns an empty theme for an empty token file", () => {
     withTempTokenFile({}, (path) => {
       const theme = buildThemeFromFile(path);
