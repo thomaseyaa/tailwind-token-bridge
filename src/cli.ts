@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Command } from "commander";
 import { buildThemeFromFile } from "./index.js";
@@ -19,7 +19,13 @@ program
   .requiredOption("-i, --input <file>", "DTCG tokens JSON file")
   .option("-o, --output <file>", "Output file (prints to stdout if omitted)")
   .action((opts: { input: string; output?: string }) => {
-    const theme = buildThemeFromFile(resolve(opts.input));
+    const inputPath = resolve(opts.input);
+    if (!existsSync(inputPath)) {
+      process.stderr.write(`error: input file not found: ${opts.input}\n`);
+      process.exit(1);
+    }
+
+    const theme = buildThemeFromFile(inputPath);
     const output = formatTailwindConfig(theme);
 
     if (opts.output) {
