@@ -73,6 +73,49 @@ describe("buildThemeFromFile", () => {
     );
   });
 
+  it("projects borderRadius tokens", () => {
+    withTempTokenFile(
+      {
+        borderRadius: {
+          sm: { $value: "4px", $type: "dimension" },
+          lg: { $value: "16px", $type: "dimension" },
+        },
+      },
+      (path) => {
+        const theme = buildThemeFromFile(path);
+        expect(theme.borderRadius).toEqual({ sm: "4px", lg: "16px" });
+      },
+    );
+  });
+
+  it("projects composite typography tokens onto fontFamily and fontSize", () => {
+    withTempTokenFile(
+      {
+        typography: {
+          heading: {
+            $type: "typography",
+            $value: { fontFamily: "Inter", fontSize: "24px" },
+          },
+          body: {
+            $type: "typography",
+            $value: { fontFamily: "System UI", fontSize: "16px" },
+          },
+        },
+      },
+      (path) => {
+        const theme = buildThemeFromFile(path);
+        expect(theme.fontFamily).toEqual({
+          heading: ["Inter"],
+          body: ["System UI"],
+        });
+        expect(theme.fontSize).toEqual({
+          heading: "24px",
+          body: "16px",
+        });
+      },
+    );
+  });
+
   it("returns an empty theme for an empty token file", () => {
     withTempTokenFile({}, (path) => {
       const theme = buildThemeFromFile(path);
